@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Coração Realista Animado</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    /* Coração realista */
+    .heart {
+        width: 200px;
+        height: 180px;
+        position: relative;
+        filter: drop-shadow(0 0 25px red);
+        animation: beat 0.7s infinite ease-in-out;
+        transform-origin: center;
+    }
+
+    .heart:before,
+    .heart:after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 160px;
+        background: linear-gradient(to bottom, #ff1a1a, #c40000);
+        border-radius: 100px 100px 0 0;
+    }
+
+    .heart:before {
+        left: 0px;
+        transform: rotate(-45deg);
+        transform-origin: 100px 100px;
+    }
+
+    .heart:after {
+        right: 0px;
+        transform: rotate(45deg);
+        transform-origin: 0 100px;
+    }
+
+    @keyframes beat {
+        0%   { transform: scale(1); filter: drop-shadow(0 0 18px red); }
+        30%  { transform: scale(1.18); filter: drop-shadow(0 0 40px #ff3b3b); }
+        40%  { transform: scale(1.25); filter: drop-shadow(0 0 60px #ff5c5c); }
+        60%  { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+    /* Partícula do arco-íris */
+    .rainbow {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: radial-gradient(circle, red, orange, yellow, green, blue, purple);
+        pointer-events: none;
+        animation: explode 1.2s linear forwards;
+    }
+
+    @keyframes explode {
+        0% { transform: scale(0.5); opacity: 1; }
+        80% { transform: scale(2.2); opacity: 0.9; }
+        100% { transform: translateY(-120px) scale(0.2); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="heart"></div>
+
+<script>
+    // Criar arco-íris ao clicar
+    document.body.addEventListener("click", (e) => {
+        for (let i = 0; i < 12; i++) {
+            let p = document.createElement("div");
+            p.className = "rainbow";
+            p.style.left = e.clientX + "px";
+            p.style.top = e.clientY + "px";
+
+            // Explosão para direções aleatórias
+            let angle = Math.random() * 360;
+            let distance = 80 + Math.random() * 60;
+
+            p.style.transform = `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`;
+
+            document.body.appendChild(p);
+
+            setTimeout(() => p.remove(), 1500);
+        }
+    });
+</script>
+
+</body>
+</html>
+
+ 
